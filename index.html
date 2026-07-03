@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Life Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <h1 id="clock">00:00:00</h1>
+
+            <p id="date">Friday, July 3, 2026</p>
+
+            <h2 id="greeting">Good Morning</h2>
+
+            <!-- 👤 NAME + THEME -->
+            <input type="text" id="nameInput" placeholder="Enter your name...">
+            <button onclick="saveName()">Save Name</button>
+            <button onclick="toggleTheme()">🌙/☀️ Mode</button>
+
+        </div>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <!-- FOCUS TIMER -->
+            <div class="card">
+
+                <h2>Focus Timer</h2>
+
+                <h1 id="timer">25:00</h1>
+
+                <button onclick="startTimer()">Start</button>
+                <button onclick="stopTimer()">Stop</button>
+                <button onclick="resetTimer()">Reset</button>
+
+            </div>
+
+            <!-- TASKS -->
+            <div class="card">
+
+                <h2>Tasks</h2>
+
+                <!-- 🔃 SORT BUTTONS -->
+                <div style="display:flex; gap:10px; margin-bottom:10px;">
+                    <button onclick="sortTasks('az')">A-Z</button>
+                    <button onclick="sortTasks('za')">Z-A</button>
+                    <button onclick="sortTasks('uncompleted')">Uncompleted First</button>
+                </div>
+
+                <div class="task-input">
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Add a new task..."
+                    >
+
+                    <button onclick="addTask()">Add</button>
+
+                </div>
+
+                <ul id="taskList"></ul>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="card">
+
+                <h2>Quick Links</h2>
+
+                <input type="text" id="linkName" placeholder="Name (e.g Google)">
+                <input type="text" id="linkURL" placeholder="URL (https://...)">
+
+                <button onclick="addLink()">Add Link</button>
+
+                <ul id="linkList"></ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
